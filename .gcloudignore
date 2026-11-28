@@ -1,0 +1,16 @@
+.env
+.env.*
+*service-account*.json
+*credentials*.json
+data/sessions.json
+data/sessions.json.tmp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log

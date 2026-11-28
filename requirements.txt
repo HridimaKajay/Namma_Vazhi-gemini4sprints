@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+google-genai>=1.0.0
+python-dotenv>=1.0.1
+pydantic>=2.8.0
+typing-extensions>=4.12.0
+gtts>=2.5.1
+# Optional: uncomment or install if setting USE_CLOUD_TTS=true
+google-cloud-texttospeech>=2.17.0

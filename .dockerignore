@@ -1,0 +1,19 @@
+# Never bake local .env secrets or session state into the Docker image
+.env
+.env.*
+*service-account*.json
+*credentials*.json
+data/sessions.json
+data/sessions.json.tmp
+
+# Python & Git artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log

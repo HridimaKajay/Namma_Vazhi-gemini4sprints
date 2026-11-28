@@ -1,0 +1,87 @@
+[
+  {
+    "id": "scenario_1_ksr_arrival",
+    "title": "1. KSR Railway Arrival -> Indiranagar",
+    "badge": "ON_TRACK",
+    "sample_image_url": "/sample_signs/scenario_1_ksr_arrival.svg",
+    "trip_context": {
+      "origin": "KSR Bengaluru City Railway Station",
+      "destination": "Indiranagar Metro Station",
+      "preferred_language": "both",
+      "mobility_mode": "lift_priority"
+    },
+    "simulated_sign_text": "NAMMA METRO PURPLE LINE | PLATFORM 1 — TOWARDS WHITEFIELD (KADUGODI) | Via Majestic, MG Road, Indiranagar, Baiyappanahalli, KR Puram | LIFT (🛗) 15m ->",
+    "visual_scene_description": "Overhead purple Namma Metro concourse signboard at KSR Bengaluru City Metro showing Platform 1 Towards Whitefield (Kadugodi) via Majestic, MG Road, and Indiranagar, with a step-free Lift arrow 15m ahead.",
+    "expected_status": "ON_TRACK",
+    "expected_action_en": "You are on the right path! Follow the Lift arrow 15m ahead up to Purple Line Platform 1 (Towards Whitefield / Kadugodi). Stay on this train for 6 stops—past Majestic and MG Road—and get down at Indiranagar.",
+    "expected_action_ml": "നിങ്ങൾ ശരിയായ വഴിയിലാണ്! 15 മീറ്റർ മുന്നിലുള്ള ലിഫ്റ്റ് വഴി പർപ്പിൾ ലൈൻ പ്ലാറ്റ്ഫോം 1-ലേക്ക് (വൈറ്റ്ഫീൽഡ് / കാടുഗോഡി ദിശ) കയറുക. മജെസ്റ്റിക്, എം.ജി റോഡ് കഴിഞ്ഞ് ഇന്ദിരാനഗർ സ്റ്റേഷനിൽ ഇറങ്ങാം."
+  },
+  {
+    "id": "scenario_2_wrong_platform_alert",
+    "title": "2. Wrong Platform Alert at Majestic",
+    "badge": "WRONG_DIRECTION",
+    "sample_image_url": "/sample_signs/scenario_2_wrong_platform_alert.svg",
+    "trip_context": {
+      "origin": "Nadaprabhu Kempegowda Station (Majestic)",
+      "destination": "Indiranagar Metro Station",
+      "preferred_language": "both",
+      "mobility_mode": "lift_priority"
+    },
+    "simulated_sign_text": "NADAPRABHU KEMPEGOWDA STATION (MAJESTIC) | PURPLE LINE — PLATFORM 2 | TOWARDS CHALLAGHATTA (Via KSR City, Vijayanagar, Mysuru Road, Kengeri)",
+    "visual_scene_description": "Platform signboard at Majestic Purple Line showing Platform 2 Towards Challaghatta via Vijayanagar and Kengeri—opposite to Indiranagar/Whitefield.",
+    "expected_status": "WRONG_DIRECTION",
+    "expected_action_en": "Stop—do NOT board this train! Platform 2 goes west towards Challaghatta and Kengeri, away from Indiranagar. Use the central Purple Line lift near Coach 3 to go up one level to the concourse and switch to Platform 1 (Towards Whitefield / Kadugodi).",
+    "expected_action_ml": "നിൽക്കൂ — ഈ ട്രെയിനിൽ കയറരുത്! പ്ലാറ്റ്ഫോം 2 ചല്ലഘട്ട / കെംഗേരി ഭാഗത്തേക്കാണ് പോകുന്നത് (ഇന്ദിരാനഗറിന്റെ എതിർദിശ). കോച്ച് 3-ന് സമീപമുള്ള ലിഫ്റ്റ് വഴി മുകളിലെ കോൺകോഴ്സിൽ എത്തി പ്ലാറ്റ്ഫോം 1-ലേക്ക് (വൈറ്റ്ഫീൽഡ് ദിശ) മാറുക."
+  },
+  {
+    "id": "scenario_3_yellow_line_interchange",
+    "title": "3. RV Road Green -> Yellow Interchange",
+    "badge": "INTERCHANGE_REQUIRED",
+    "sample_image_url": "/sample_signs/scenario_3_yellow_line_interchange.svg",
+    "trip_context": {
+      "origin": "Yeshwanthpur Junction Railway Station",
+      "destination": "Electronic City Metro Station",
+      "preferred_language": "both",
+      "mobility_mode": "lift_priority"
+    },
+    "simulated_sign_text": "RASHTREEYA VIDYALAYA ROAD (RV ROAD) | INTERCHANGE TO YELLOW LINE -> PLATFORM 3 | TOWARDS DELTA ELECTRONICS BOMMASANDRA (Jayadeva, Silk Board, HSR, Electronic City) | PAID CONCOURSE LIFT 🛗",
+    "visual_scene_description": "Bilingual transfer signboard at RV Road Metro station directing passengers from Green Line down to the paid concourse and across to Yellow Line Platform 3 Towards Delta Electronics Bommasandra.",
+    "expected_status": "INTERCHANGE_REQUIRED",
+    "expected_action_en": "Interchange here at RV Road! Do NOT exit the ticket gates. Take the Green Line lift down to the paid transfer concourse, follow the yellow floor strip, and take the lift up to Platform 3 (Towards Delta Electronics Bommasandra) for Electronic City.",
+    "expected_action_ml": "ആർ.വി റോഡ് (RV Road) സ്റ്റേഷനിൽ ഇവിടെ ട്രെയിൻ മാറണം! ടിക്കറ്റ് ഗേറ്റിന് പുറത്തുപോകരുത്. ഗ്രീൻ ലൈൻ ലിഫ്റ്റ് വഴി താഴെ കോൺകോഴ്സിൽ ഇറങ്ങി, മഞ്ഞ ബോർഡ് നോക്കി പ്ലാറ്റ്ഫോം 3-ലേക്കുള്ള (ബൊമ്മസാന്ദ്ര / ഇലക്ട്രോണിക് സിറ്റി ദിശ) ലിഫ്റ്റിൽ കയറുക."
+  },
+  {
+    "id": "scenario_4_airport_bus",
+    "title": "4. Airport BMTC Vayu Vajra -> Indiranagar",
+    "badge": "ON_TRACK",
+    "sample_image_url": "/sample_signs/scenario_4_airport_bus.svg",
+    "trip_context": {
+      "origin": "Kempegowda International Airport (BLR)",
+      "destination": "Indiranagar Metro Station",
+      "preferred_language": "both",
+      "mobility_mode": "lift_priority"
+    },
+    "simulated_sign_text": "BMTC VAYU VAJRA AC AIRPORT SHUTTLE | BAY 4 — ROUTE KIA-4: HAL / INDIRANAGAR (Via Hebbal, Mekhri Circle, Halasuru, Indiranagar 100ft Rd / Metro) | BAY 5 — KIA-6: WHITEFIELD",
+    "visual_scene_description": "Blue-and-white BMTC Vayu Vajra terminal bay sign at Kempegowda International Airport showing Bay 4 for Route KIA-4 serving Halasuru, Indiranagar 100ft Road / Metro, and HAL.",
+    "expected_status": "ON_TRACK",
+    "expected_action_en": "Correct airport bus bay! Wait at Bay 4 and board the blue AC BMTC Vayu Vajra bus marked KIA-4. Roll your bags directly up the low-floor center ramp and ask the conductor for 'Indiranagar Metro / CMH Road'.",
+    "expected_action_ml": "ശരിയായ ബസ് ബേയിലാണ് നിങ്ങൾ! ബേ 4-ൽ നിന്നും 'KIA-4' എന്ന് എഴുതിയ നീല എ.സി വായു വജ്ര ബസ്സിൽ കയറുക. പടികളില്ലാത്ത ലോ-ഫ്ലോർ റാമ്പിലൂടെ ബാഗുകൾ കയറ്റി കണ്ടക്ടറോട് 'ഇന്ദിരാനഗർ മെട്രോ' ടിക്കറ്റ് ചോദിക്കുക."
+  },
+  {
+    "id": "scenario_5_blurry_sign_recovery",
+    "title": "5. Blurry / Cut-Off Signboard Recovery",
+    "badge": "UNCLEAR_INPUT",
+    "sample_image_url": "/sample_signs/scenario_5_blurry_sign_recovery.svg",
+    "trip_context": {
+      "origin": "KSR Bengaluru City Railway Station",
+      "destination": "Indiranagar Metro Station",
+      "preferred_language": "both",
+      "mobility_mode": "lift_priority"
+    },
+    "simulated_sign_text": "[BLURRY / CUT-OFF IMAGE] ...PLATF... TOWARDS ... [GLARE OVER STATION NAME]",
+    "visual_scene_description": "Out-of-focus, motion-blurred station signboard with bright overhead tube-light glare obscuring the platform number and terminal destination.",
+    "expected_status": "UNCLEAR_INPUT",
+    "expected_action_en": "The signboard photo is blurry and the platform direction is cut off. Please step aside safely away from the crowd or yellow platform edge, hold your phone steady, and capture the full overhead board showing 'Platform 1 or 2' and 'Towards...'.",
+    "expected_action_ml": "ബോർഡിലെ അക്ഷരങ്ങൾ വ്യക്തമല്ല. ദയവായി തിരക്കിൽ നിന്നും മാറി സുരക്ഷിതമായി നിന്ന ശേഷം, പ്ലാറ്റ്ഫോം നമ്പറും ദിശയും ('Towards...') മുഴുവനായി കാണുന്ന രീതിയിൽ ഫോൺ അനക്കാതെ ഒരു ഫോട്ടോ കൂടി എടുക്കുക."
+  }
+]

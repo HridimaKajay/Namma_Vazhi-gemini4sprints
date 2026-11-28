@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b2e"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="18" fill="url(#bg1)"/>
+  <!-- Hanging rods -->
+  <rect x="140" y="0" width="12" height="42" fill="#9ca3af"/>
+  <rect x="648" y="0" width="12" height="42" fill="#9ca3af"/>
+  <!-- Signboard Frame -->
+  <rect x="44" y="40" width="712" height="336" rx="14" fill="#18181b" stroke="#cbd5e1" stroke-width="4"/>
+  <!-- Purple Line Header Band -->
+  <rect x="48" y="44" width="704" height="74" rx="10" fill="#7e22ce"/>
+  <text x="76" y="76" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ನಮ್ಮ ಮೆಟ್ರೋ  •  NAMMA METRO — PURPLE LINE</text>
+  <text x="76" y="103" fill="#f3e8ff" font-family="Arial, sans-serif" font-size="16">KSR Bengaluru City Metro Concourse</text>
+  <rect x="580" y="56" width="150" height="48" rx="8" fill="#ffffff"/>
+  <text x="655" y="88" text-anchor="middle" fill="#6b21a8" font-family="Arial, sans-serif" font-size="24" font-weight="bold">PLAT 1</text>
+
+  <!-- Main Direction -->
+  <text x="76" y="170" fill="#facc15" font-family="Arial, sans-serif" font-size="22" font-weight="bold">TOWARDS / ಕಡೆಗೆ :</text>
+  <text x="76" y="214" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="bold">WHITEFIELD (KADUGODI)</text>
+  <text x="76" y="252" fill="#d1d5db" font-family="Arial, sans-serif" font-size="19">Via: Majestic • MG Road • Indiranagar • Baiyappanahalli • KR Puram</text>
+
+  <!-- Step-Free Lift Box -->
+  <rect x="76" y="280" width="648" height="72" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <rect x="96" y="294" width="44" height="44" rx="8" fill="#10b981"/>
+  <text x="118" y="325" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="bold">⇅</text>
+  <text x="158" y="315" fill="#ecfdf5" font-family="Arial, sans-serif" font-size="21" font-weight="bold">STEP-FREE LIFT TO PLATFORM 1  —  15m AHEAD  ➔</text>
+  <text x="158" y="340" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="15">Priority for Seniors, Wheelchairs &amp; Luggage • ಲಿಫ್ಟ್ ಸೌಲಭ್ಯ</text>
+</svg>

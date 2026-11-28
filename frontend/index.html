@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namma Vazhi — Bengaluru Metro Signboard &amp; Platform Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', 'Noto Sans Kannada', system-ui, sans-serif;
+    }
+    .indic-text {
+      font-family: 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- HEADER BAR -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-purple-600 text-white font-extrabold text-lg shadow">
+          NV
+        </span>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2 flex-wrap">
+            <span>Namma Vazhi</span>
+            <span class="text-purple-300 font-semibold text-sm sm:text-base indic-text">• നമ്മ വഴി • ನಮ್ಮ ದಾರಿ</span>
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm">
+            Upload Signboard ➔ Select Destination Metro ➔ Get Exact Platform &amp; Spoken Directions
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div id="geminiStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">
+          <span id="geminiStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="geminiStatusText">Checking Gemini...</span>
+        </div>
+
+        <button
+          id="resetTripBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition cursor-pointer"
+        >
+          <span>↺</span>
+          <span>Start Over</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+    <!-- STEP 1: UPLOAD OR SNAP SIGNBOARD PHOTO -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Step 1</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+          Upload or Capture the Metro / Bus Signboard Photo
+        </h2>
+        <p class="text-sm text-slate-600">
+          Upload a picture of the signboard in front of you — Step 2 will appear right below so you can choose your destination station.
+        </p>
+      </div>
+
+      <!-- Empty Upload Dropzone -->
+      <label
+        id="emptyUploadDropzone"
+        for="photoUploadInput"
+        class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/40 hover:bg-purple-50 px-6 py-10 text-center cursor-pointer transition mb-4"
+      >
+        <span class="text-4xl mb-2">📸</span>
+        <span class="text-base sm:text-lg font-bold text-slate-900">
+          Click to Upload Signboard Photo
+        </span>
+        <span class="text-xs sm:text-sm text-slate-500 mt-1">
+          Supports JPG, PNG, WEBP, or live camera frame
+        </span>
+      </label>
+
+      <!-- Signboard Preview Frame -->
+      <div
+        id="previewFrameWrapper"
+        class="hidden relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-slate-200 aspect-[16/8.4] items-center justify-center mb-4"
+      >
+        <img
+          id="signPreviewImage"
+          src=""
+          alt="Uploaded transit signboard"
+          class="w-full h-full object-contain"
+        />
+        <video
+          id="webcamVideo"
+          autoplay
+          playsinline
+          muted
+          class="w-full h-full object-cover hidden"
+        ></video>
+        <canvas id="webcamCanvas" class="hidden"></canvas>
+
+        <!-- Loading Overlay -->
+        <div
+          id="scanningOverlay"
+          class="hidden absolute inset-0 bg-slate-900/75 flex-col items-center justify-center text-white p-4 text-center"
+        >
+          <span class="animate-spin inline-block w-8 h-8 border-2 border-purple-400 border-t-transparent rounded-full mb-3"></span>
+          <p id="scanningOverlayText" class="font-bold text-base">Analyzing signboard &amp; route with Gemini...</p>
+        </div>
+      </div>
+
+      <p id="cameraFallbackNotice" class="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 mb-4 hidden"></p>
+
+      <!-- Photo / Camera Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <label
+          for="photoUploadInput"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-bold shadow-sm cursor-pointer transition"
+        >
+          <span>📷</span>
+          <span>Upload Sign Photo</span>
+        </label>
+        <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+
+        <button
+          id="toggleCameraBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-800 cursor-pointer transition"
+        >
+          <span>🎥</span>
+          <span id="toggleCameraBtnText">Use Camera</span>
+        </button>
+
+        <button
+          id="captureFrameBtn"
+          type="button"
+          class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold cursor-pointer transition"
+        >
+          <span>📸</span>
+          <span>Snap Frame</span>
+        </button>
+
+        <span id="uploadedFileBadge" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+          Photo Ready ✓
+        </span>
+      </div>
+
+      <!-- Optional Sample Signboards for Quick Testing -->
+      <details class="mt-5 pt-4 border-t border-slate-100">
+        <summary class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer select-none">
+          🧪 Or test with one of 5 sample Bengaluru signboards
+        </summary>
+        <div id="sampleSignButtonsContainer" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </details>
+    </section>
+
+    <!-- STEP 2: SELECT DESTINATION METRO STATION & OPTIONAL LANGUAGE (Revealed IMMEDIATELY when photo is uploaded!) -->
+    <section
+      id="destinationStepCard"
+      class="hidden bg-white rounded-2xl shadow-md border-2 border-purple-500 p-5 sm:p-6 space-y-4"
+    >
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Step 2</span>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+          Choose Your Destination Metro Station &amp; Language
+        </h2>
+        <p class="text-sm text-slate-600">
+          Select where you want to go — Gemini will read your uploaded signboard and tell you the exact platform number, direction, and interchanges.
+        </p>
+      </div>
+
+      <form id="destinationSetupForm" class="space-y-4">
+        <!-- Destination Metro Station Selector (Pre-loaded with all Bengaluru Metro lines!) -->
+        <div>
+          <label for="destinationStationSelect" class="block text-sm font-bold text-slate-800 mb-1.5">
+            Destination Metro Station
+          </label>
+          <select
+            id="destinationStationSelect"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-medium text-slate-900 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none"
+          >
+            <option value="">-- Select your Destination Metro Station --</option>
+            <optgroup label="Purple Line (Whitefield ↔ Challaghatta)">
+              <option value="Whitefield (Kadugodi)">Whitefield (Kadugodi) (Purple Line)</option>
+              <option value="Krishnarajapura (KR Puram)">Krishnarajapura (KR Puram) (Purple Line)</option>
+              <option value="Baiyappanahalli">Baiyappanahalli (Purple Line)</option>
+              <option value="Indiranagar">Indiranagar (Purple Line)</option>
+              <option value="Trinity">Trinity (Purple Line)</option>
+              <option value="MG Road">MG Road (Purple Line)</option>
+              <option value="Cubbon Park">Cubbon Park (Purple Line)</option>
+              <option value="Nadaprabhu Kempegowda Station (Majestic)">Nadaprabhu Kempegowda Station (Majestic) (Purple / Green Interchange)</option>
+              <option value="KSR Bengaluru City Railway Station">KSR Bengaluru City Railway Station (Purple Line)</option>
+              <option value="Vijayanagar">Vijayanagar (Purple Line)</option>
+              <option value="Mysuru Road">Mysuru Road (Purple Line)</option>
+              <option value="Kengeri">Kengeri (Purple Line)</option>
+              <option value="Challaghatta">Challaghatta (Purple Line)</option>
+            </optgroup>
+            <optgroup label="Green Line (Madavara ↔ Silk Institute)">
+              <option value="Madavara">Madavara (Green Line)</option>
+              <option value="Nagasandra">Nagasandra (Green Line)</option>
+              <option value="Peenya Industry">Peenya Industry (Green Line)</option>
+              <option value="Yeshwanthpur">Yeshwanthpur (Green Line)</option>
+              <option value="Mantri Square Sampige Road">Mantri Square Sampige Road (Green Line)</option>
+              <option value="Chickpete">Chickpete (Green Line)</option>
+              <option value="KR Market">KR Market (Green Line)</option>
+              <option value="National College">National College (Green Line)</option>
+              <option value="Lalbagh">Lalbagh (Green Line)</option>
+              <option value="Jayanagar">Jayanagar (Green Line)</option>
+              <option value="Rashtreeya Vidyalaya Road (RV Road)">Rashtreeya Vidyalaya Road (RV Road) (Green / Yellow Interchange)</option>
+              <option value="Banashankari">Banashankari (Green Line)</option>
+              <option value="Yelachenahalli">Yelachenahalli (Green Line)</option>
+              <option value="Silk Institute">Silk Institute (Green Line)</option>
+            </optgroup>
+            <optgroup label="Yellow Line (RV Road ↔ Delta Electronics Bommasandra)">
+              <option value="Jayadeva Hospital">Jayadeva Hospital (Yellow / Pink Interchange)</option>
+              <option value="BTM Layout">BTM Layout (Yellow Line)</option>
+              <option value="Central Silk Board">Central Silk Board (Yellow Line)</option>
+              <option value="HSR Layout">HSR Layout (Yellow Line)</option>
+              <option value="Electronic City">Electronic City (Yellow Line)</option>
+              <option value="Konappana Agrahara">Konappana Agrahara (Yellow Line)</option>
+              <option value="Delta Electronics Bommasandra">Delta Electronics Bommasandra (Yellow Line)</option>
+            </optgroup>
+            <optgroup label="Pink Line (Kalena Agrahara ↔ Suddagunte Palya)">
+              <option value="Kalena Agrahara">Kalena Agrahara (Pink Line)</option>
+              <option value="Hulimavu">Hulimavu (Pink Line)</option>
+              <option value="IIM Bangalore">IIM Bangalore (Pink Line)</option>
+              <option value="JP Nagar 4th Phase">JP Nagar 4th Phase (Pink Line)</option>
+              <option value="Suddagunte Palya (SG Palya)">Suddagunte Palya (SG Palya) (Pink Line)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Optional Regional Language + Accessibility Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="languageSelect" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Additional Language &amp; Audio Voice
+            </label>
+            <select
+              id="languageSelect"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none"
+            >
+              <option value="en">None — English Only (Default)</option>
+              <option value="ml">Malayalam (മലയാളം) + English Text</option>
+              <option value="kn">Kannada (ಕನ್ನಡ) + English Text</option>
+            </select>
+            <p class="text-[11px] text-slate-500 mt-1">
+              English text is always shown. Audio plays in the selected language (or English if none selected).
+            </p>
+          </div>
+
+          <div>
+            <span class="block text-sm font-bold text-slate-800 mb-1.5">
+              Station Accessibility Mode
+            </span>
+            <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+              <button
+                id="liftPriorityBtn"
+                type="button"
+                class="flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-xs transition cursor-pointer"
+              >
+                🛗 Lift / Step-Free
+              </button>
+              <button
+                id="standardMobilityBtn"
+                type="button"
+                class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer"
+              >
+                🚶 Stairs / Escalator
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="getDirectionsBtn"
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-base shadow-sm transition cursor-pointer"
+        >
+          Get Platform &amp; Route Instructions ➔
+        </button>
+      </form>
+    </section>
+
+    <!-- STEP 3: DETAILED PLATFORM, 'TOWARDS' & SPOKEN GUIDANCE -->
+    <section
+      id="guidanceCard"
+      class="hidden bg-white rounded-2xl shadow-md border-2 border-slate-200 p-5 sm:p-6 space-y-5"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Step 3 • Detailed Instructions</span>
+          <span
+            id="statusBadge"
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold border"
+          >
+            ON TRACK
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="speakGuidanceBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            <span>🔊</span>
+            <span id="speakBtnLabel">Speak in English</span>
+          </button>
+          <button
+            id="stopSpeechBtn"
+            type="button"
+            class="hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-sm transition cursor-pointer"
+          >
+            <span>⏹</span>
+            <span>Stop</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detected Signboard Summary -->
+      <div class="rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800">
+        <span class="font-bold text-slate-950">📍 Signboard Read:</span>
+        <span id="spottedLocationText">—</span>
+      </div>
+
+      <p id="ttsVoiceNotice" class="hidden text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2"></p>
+
+      <!-- Step-by-Step Platform & 'Towards' Visual Cards -->
+      <div id="metroLegsContainer" class="hidden space-y-2.5"></div>
+
+      <!-- English Instructions (ALWAYS SHOWN BY DEFAULT) -->
+      <div id="enInstructionBox" class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <div class="text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+          English Instructions
+        </div>
+        <p id="instructionEnText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed"></p>
+      </div>
+
+      <!-- Regional Language Instructions (Shown ONLY when Malayalam or Kannada is selected) -->
+      <div id="regionalInstructionBox" class="hidden rounded-xl bg-purple-50/70 border border-purple-200 p-4">
+        <div id="regionalInstructionHeader" class="text-xs font-bold uppercase tracking-wide text-purple-800 mb-1.5">
+          Regional Language Instructions
+        </div>
+        <p id="instructionRegionalText" class="indic-text text-lg sm:text-xl font-semibold text-slate-900"></p>
+      </div>
+
+      <!-- Step-Free / Lift Accessibility Tip -->
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3">
+        <span class="text-2xl leading-none mt-0.5">🛗</span>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide text-emerald-900 mb-0.5">
+            Lift &amp; Step-Free Access Tip
+          </div>
+          <p id="accessibilityTipText" class="text-sm sm:text-base font-medium text-emerald-950"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLAPSIBLE DEBUG & HISTORY DRAWERS -->
+    <div class="space-y-3 pt-2">
+      <details id="reasoningDrawer" class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+        <summary class="font-bold text-sm text-slate-700 cursor-pointer select-none flex items-center justify-between">
+          <span>🔍 Agent Reasoning Inspector (Judge / Debug View)</span>
+          <span class="text-xs font-normal text-slate-400">Expand</span>
+        </summary>
+        <div class="mt-4 space-y-3 text-sm border-t border-slate-100 pt-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+              <span class="text-xs font-bold uppercase text-slate-500 block mb-1">Detected Sign Text</span>
+              <p id="detectedTextOutput" class="font-mono text-xs text-slate-800 break-words">—</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+              <span class="text-xs font-bold uppercase text-slate-500 block mb-1">Detected Line / Route</span>
+              <p id="detectedLineOutput" class="font-semibold text-slate-800">—</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <span class="text-xs font-bold uppercase text-slate-500 block mb-2">Step-by-Step Reasoning</span>
+            <ol id="reasoningStepsList" class="list-decimal list-inside space-y-1.5 text-slate-700">
+              <li class="text-slate-400">Upload a signboard and pick a destination to inspect reasoning steps.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+        <summary class="font-bold text-sm text-slate-700 cursor-pointer select-none flex items-center justify-between">
+          <span>🧭 Session Scan History</span>
+          <span id="historyCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+            0 scans
+          </span>
+        </summary>
+        <div id="sessionHistoryContainer" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">
+          <div class="text-sm text-slate-400 italic py-1">No signboards checked in this session yet.</div>
+        </div>
+      </details>
+    </div>
+
+  </main>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

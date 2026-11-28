@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <rect width="800" height="420" rx="18" fill="#0f172a"/>
+  <rect x="140" y="0" width="12" height="40" fill="#94a3b8"/>
+  <rect x="648" y="0" width="12" height="40" fill="#94a3b8"/>
+  <!-- Signboard -->
+  <rect x="44" y="38" width="712" height="342" rx="14" fill="#111827" stroke="#facc15" stroke-width="4"/>
+  <!-- Split Green to Yellow Header -->
+  <rect x="48" y="42" width="340" height="72" rx="8" fill="#15803d"/>
+  <rect x="388" y="42" width="364" height="72" rx="8" fill="#eab308"/>
+  <text x="70" y="75" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">RV ROAD INTERCHANGE</text>
+  <text x="70" y="99" fill="#dcfce7" font-family="Arial, sans-serif" font-size="14">ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾಲಯ ರಸ್ತೆ</text>
+  <text x="412" y="76" fill="#111827" font-family="Arial, sans-serif" font-size="20" font-weight="bold">YELLOW LINE  •  PLAT 3</text>
+  <text x="412" y="100" fill="#1f2937" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Transfer via Paid Concourse</text>
+
+  <!-- Yellow Line Destination -->
+  <text x="74" y="162" fill="#fde047" font-family="Arial, sans-serif" font-size="20" font-weight="bold">INTERCHANGE FOR YELLOW LINE TOWARDS :</text>
+  <text x="74" y="206" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">DELTA ELECTRONICS BOMMASANDRA</text>
+  <text x="74" y="244" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="18">Jayadeva Hospital • BTM • Central Silk Board • HSR • Electronic City</text>
+
+  <!-- Concourse Lift Box -->
+  <rect x="74" y="274" width="652" height="80" rx="10" fill="#422006" stroke="#facc15" stroke-width="2"/>
+  <text x="98" y="308" fill="#fef9c3" font-family="Arial, sans-serif" font-size="20" font-weight="bold">🛗  PAID CONCOURSE LIFT  ➔  PLATFORM 3  (DO NOT EXIT GATES)</text>
+  <text x="98" y="336" fill="#fde047" font-family="Arial, sans-serif" font-size="16">Follow Yellow Overhead Strip from Green Line Level • Step-Free Route</text>
+</svg>

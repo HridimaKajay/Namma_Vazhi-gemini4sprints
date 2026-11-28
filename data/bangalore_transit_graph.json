@@ -1,0 +1,367 @@
+{
+  "city": "Bengaluru",
+  "operator": "BMRCL (Namma Metro) & BMTC Vayu Vajra",
+  "metro_lines": {
+    "Purple": {
+      "color_hex": "#7E22CE",
+      "termini": [
+        "Whitefield (Kadugodi)",
+        "Challaghatta"
+      ],
+      "direction_summary": "East (Whitefield / Kadugodi) <-> West-Southwest (Challaghatta)",
+      "stations": [
+        "Whitefield (Kadugodi)",
+        "Krishnarajapura (KR Puram)",
+        "Baiyappanahalli",
+        "Indiranagar",
+        "Trinity",
+        "MG Road",
+        "Cubbon Park",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "KSR Bengaluru City Railway Station",
+        "Vijayanagar",
+        "Mysuru Road",
+        "Kengeri",
+        "Challaghatta"
+      ],
+      "accessibility_notes": "All Purple Line stations have street-to-concourse and concourse-to-platform lifts, tactile paving, and dedicated wheelchair/senior seating near the first coach."
+    },
+    "Green": {
+      "color_hex": "#15803D",
+      "termini": [
+        "Madavara",
+        "Silk Institute"
+      ],
+      "direction_summary": "North-West (Madavara) <-> South (Silk Institute)",
+      "stations": [
+        "Madavara",
+        "Nagasandra",
+        "Peenya Industry",
+        "Yeshwanthpur",
+        "Mantri Square Sampige Road",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "Chickpete",
+        "KR Market",
+        "National College",
+        "Lalbagh",
+        "Jayanagar",
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Banashankari",
+        "Yelachenahalli",
+        "Silk Institute"
+      ],
+      "accessibility_notes": "All Green Line stations provide step-free lift access from ground Gates A/B to concourse and platforms. Watch platform gap at older elevated stations."
+    },
+    "Yellow": {
+      "color_hex": "#CA8A04",
+      "termini": [
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Delta Electronics Bommasandra"
+      ],
+      "direction_summary": "South-Central (RV Road) <-> South-East IT Corridor (Electronic City / Delta Electronics Bommasandra)",
+      "stations": [
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Jayadeva Hospital",
+        "BTM Layout",
+        "Central Silk Board",
+        "HSR Layout",
+        "Electronic City",
+        "Konappana Agrahara",
+        "Delta Electronics Bommasandra"
+      ],
+      "accessibility_notes": "Modern Yellow Line stations include wide AFC gates for luggage/wheelchairs, platform screen doors, and high-capacity lifts connecting concourse and elevated platforms."
+    },
+    "Pink": {
+      "color_hex": "#DB2777",
+      "termini": [
+        "Kalena Agrahara",
+        "Suddagunte Palya (SG Palya)"
+      ],
+      "direction_summary": "Bannerghatta Road South (Kalena Agrahara) <-> Dairy Circle / Suddagunte Palya (SG Palya) Phase 1 Elevated Corridor",
+      "stations": [
+        "Kalena Agrahara",
+        "Hulimavu",
+        "IIM Bangalore",
+        "JP Nagar 4th Phase",
+        "Jayadeva Hospital",
+        "Suddagunte Palya (SG Palya)"
+      ],
+      "accessibility_notes": "Phase 1 elevated Pink Line stations feature dual concourse-to-platform lifts and multi-level lift transfer at Jayadeva Hospital."
+    }
+  },
+  "interchanges": {
+    "Nadaprabhu Kempegowda Station (Majestic)": {
+      "lines": [
+        "Purple",
+        "Green"
+      ],
+      "platform_mapping": {
+        "Platform 1": "Purple Line — Towards Whitefield (Kadugodi) via MG Road, Indiranagar, KR Puram",
+        "Platform 2": "Purple Line — Towards Challaghatta via KSR Bengaluru City Railway Station, Vijayanagar, Kengeri",
+        "Platform 3": "Green Line — Towards Madavara via Mantri Square, Yeshwanthpur, Peenya Industry",
+        "Platform 4": "Green Line — Towards Silk Institute via Chickpete, Jayanagar, RV Road, Banashankari"
+      },
+      "transfer_instructions": "Do NOT exit the AFC fare gates when switching between Purple and Green lines. From lower-level Purple Line (Platforms 1–2), take the central glass lift up to the middle Transfer Concourse, then take the Green Line platform lift to Platform 3 (Towards Madavara) or Platform 4 (Towards Silk Institute).",
+      "lift_and_concourse_guidance": "Central lifts are located near the middle coaches (Coach 3–4) on both Purple and Green levels. Follow overhead yellow-and-black 'Lift / ലിഫ്റ്റ് / ಎಲಿವೇಟರ್' symbols to avoid long staircases during peak rush.",
+      "external_transit_links": "Connected via covered pedestrian walkway/subway to Kempegowda Bus Station (BMTC & KSRTC Majestic) and 1 metro stop (or dedicated footbridge from KSR Platform 10) to KSR Bengaluru City Railway Station."
+    },
+    "Rashtreeya Vidyalaya Road (RV Road)": {
+      "lines": [
+        "Green",
+        "Yellow"
+      ],
+      "platform_mapping": {
+        "Platform 1": "Green Line — Towards Madavara (Northbound toward Majestic & Yeshwanthpur)",
+        "Platform 2": "Green Line — Towards Silk Institute (Southbound toward Banashankari)",
+        "Platform 3": "Yellow Line — Towards Delta Electronics Bommasandra (via Jayadeva Hospital, BTM Layout, Silk Board, HSR Layout, Electronic City)"
+      },
+      "transfer_instructions": "Alight from Green Line (Platforms 1 or 2) and descend one level to the shared paid Ticket Concourse—keep your QR ticket/smart card without tapping out. Follow bright yellow overhead floor strips and signs for 'Platform 3 — Towards Delta Electronics Bommasandra' to board Yellow Line trains.",
+      "lift_and_concourse_guidance": "Step-free transfer: Take the Green Line platform lift down to the paid concourse level, roll straight across the paid transfer bridge, and take the Yellow Line lift up to Platform 3."
+    },
+    "Jayadeva Hospital": {
+      "lines": [
+        "Yellow",
+        "Pink"
+      ],
+      "platform_mapping": {
+        "Yellow Platform 1": "Yellow Line — Towards Delta Electronics Bommasandra (BTM, Silk Board, Electronic City)",
+        "Yellow Platform 2": "Yellow Line — Towards Rashtreeya Vidyalaya Road (RV Road)",
+        "Pink Platform 1": "Pink Line — Towards Suddagunte Palya (SG Palya)",
+        "Pink Platform 2": "Pink Line — Towards Kalena Agrahara (JP Nagar 4th Phase, IIM Bangalore, Hulimavu)"
+      },
+      "transfer_instructions": "India's tallest multi-level metro interchange. Yellow Line operates on the upper elevated deck and Pink Line on the lower metro deck above the flyover. Stay inside the paid zone and use the dedicated vertical lift bank to move directly between Yellow Platforms, Pink Platforms, and the Concourse.",
+      "lift_and_concourse_guidance": "Because escalators span multiple high levels at Jayadeva Hospital, seniors and travelers with trolley bags should strictly use the high-capacity inter-level lifts near the center of the platform."
+    }
+  },
+  "kerala_arrival_hubs": {
+    "ksr_bengaluru": {
+      "name": "KSR Bengaluru City Railway Station",
+      "common_kerala_trains_or_buses": [
+        "16525 / 16526 Kanyakumari–KSR Bengaluru Island Express (via Thiruvananthapuram, Kollam, Kottayam, Ernakulam, Thrissur, Palakkad)",
+        "12678 Ernakulam–KSR Bengaluru Intercity Superfast",
+        "16316 Kochuveli–Mysuru Express (via KSR Bengaluru)",
+        "20632 Thiruvananthapuram–SMVT / KSR Vandebharat & Festival Specials"
+      ],
+      "nearest_metro_or_transit": "KSR Bengaluru City Railway Station Metro (Purple Line) — directly connected via the Back Gate / Platform 10 Metro Foot-Over-Bridge with lifts.",
+      "step_by_step_guidance": [
+        "After alighting from your Kerala train, walk or take the railway platform lift up to the Foot-Over-Bridge heading toward Platform 10 / Metro Entry (do NOT exit into the noisy main front auto stand if taking Metro).",
+        "Follow purple 'Namma Metro' directional boards into KSR City Metro Concourse and scan your QR ticket or National Common Mobility Card.",
+        "Take the concourse lift to Platform 1 (Towards Whitefield / Kadugodi) for Majestic (1 stop), MG Road, Indiranagar, Baiyappanahalli, and KR Puram.",
+        "Take Platform 2 (Towards Challaghatta) ONLY if heading southwest toward Vijayanagar, Mysuru Road, or Kengeri."
+      ],
+      "malayalam_landmark_cue": "പ്ലാറ്റ്ഫോം 10-ന് സമീപമുള്ള 'നമ്മ മെട്രോ' (Purple Line) നടപ്പാതയിലൂടെ നേരിട്ട് മെട്രോ സ്റ്റേഷനിലേക്ക് കയറാം; പുറത്തുള്ള ഓട്ടോ തിരക്കിലേക്ക് ഇറങ്ങേണ്ടതില്ല."
+    },
+    "yeshwanthpur": {
+      "name": "Yeshwanthpur Junction Railway Station",
+      "common_kerala_trains_or_buses": [
+        "12258 Kochuveli–Yeshwanthpur Garib Rath Express",
+        "16528 Kannur–Yeshwanthpur Express (via Kozhikode, Shoranur, Palakkad)",
+        "22678 Kochuveli–Yeshwanthpur AC Express"
+      ],
+      "nearest_metro_or_transit": "Yeshwanthpur Metro Station (Green Line) — directly outside Platform 6 (Tumakuru Road / Market side exit).",
+      "step_by_step_guidance": [
+        "Use the railway station lift onto the Foot-Over-Bridge toward Platform 6 (Tumakuru Road / Metro Exit).",
+        "Enter Yeshwanthpur Metro Station via the connected skywalk/lift entrance.",
+        "Board Green Line Platform 2 (Towards Silk Institute) to reach Majestic (interchange for Purple Line), Jayanagar, or RV Road (interchange for Yellow Line / Electronic City).",
+        "Avoid Platform 1 (Towards Madavara) unless going northwest to Peenya or Nagasandra."
+      ],
+      "malayalam_landmark_cue": "പ്ലാറ്റ്ഫോം 6 (തുമകൂർ റോഡ് വശം) എക്സിറ്റിലൂടെ പുറത്തിറങ്ങിയാൽ തൊട്ടുമുന്നിൽ പച്ച നിറത്തിലുള്ള യശ്വന്ത്പൂർ മെട്രോ സ്റ്റേഷൻ കാണാം."
+    },
+    "kr_puram": {
+      "name": "Krishnarajapuram (KR Puram) Railway Station",
+      "common_kerala_trains_or_buses": [
+        "Almost all Kerala–SMVT / KSR Bengaluru trains stop here first (Island Express, Ernakulam Intercity, Kochuveli Humsafar, Kannur Express)",
+        "KSRTC Airavat & Kerala State Swift buses entering via Hoskote / Old Madras Road"
+      ],
+      "nearest_metro_or_transit": "Krishnarajapura (KR Puram) Metro Station (Purple Line) — connected via elevated railway-to-metro skywalk with lifts.",
+      "step_by_step_guidance": [
+        "From KR Puram Railway platforms, take the lift up to the new BMRCL Skywalk leading straight into Krishnarajapura Metro Concourse.",
+        "For Baiyappanahalli, Indiranagar, MG Road, and Majestic: take the lift to Platform 2 (Towards Challaghatta).",
+        "For Hoodi, ITPL, and Whitefield (Kadugodi): take the lift to Platform 1 (Towards Whitefield)."
+      ],
+      "malayalam_landmark_cue": "കെ.ആർ പുരം റെയിൽവേ സ്റ്റേഷനിൽ നിന്നും റോഡ് മുറിച്ചുകടക്കാതെ മുകളിലത്തെ സ്കൈവാക്ക് (Skywalk) ലിഫ്റ്റ് വഴി നേരിട്ട് പർപ്പിൾ ലൈൻ മെട്രോയിൽ എത്താം."
+    },
+    "madiwala_bus": {
+      "name": "Madiwala Bus Stop (KSRTC / Kerala Private Buses)",
+      "common_kerala_trains_or_buses": [
+        "KSRTC Swift Gajaraja / Scania multi-axle buses from Ernakulam, Kozhikode, Thrissur, Kannur, Kottayam, Thiruvananthapuram",
+        "Private sleeper/semi-sleeper buses dropping at Silk Board, Madiwala Ayyappa Temple, or St. John's"
+      ],
+      "nearest_metro_or_transit": "Central Silk Board Metro Station (Yellow Line) & Jayadeva Hospital Interchange (Yellow + Pink Lines), plus BMTC feeder buses toward Indiranagar / Majestic.",
+      "step_by_step_guidance": [
+        "If your Kerala bus drops at Central Silk Board before Madiwala, alight right near Central Silk Board Metro Station (Yellow Line) for step-free lift entry.",
+        "From Central Silk Board Metro: board Towards Delta Electronics Bommasandra for HSR Layout / Electronic City, OR Towards RV Road to connect with Pink Line (at Jayadeva Hospital) and Green Line (at RV Road).",
+        "If already at Madiwala Ayyappa Temple / Police Station stop with heavy luggage, take a short BMTC bus (201R / 500D) or prepaid auto to Indiranagar, Koramangala, or Silk Board Metro Gate."
+      ],
+      "malayalam_landmark_cue": "മടിവാള അയ്യപ്പ ക്ഷേത്രത്തിന് മുൻപിലോ സിൽക്ക് ബോർഡ് ജംഗ്ഷനിലോ ഇറങ്ങുന്നവർക്ക് യെല്ലോ ലൈൻ മെട്രോ (Central Silk Board) വളരെ എളുപ്പത്തിൽ ഉപയോഗിക്കാം."
+    },
+    "kempegowda_airport": {
+      "name": "Kempegowda International Airport (BLR) — BMTC Vayu Vajra Bays",
+      "common_kerala_trains_or_buses": [
+        "Direct flights from Kochi (COK), Thiruvananthapuram (TRV), Kozhikode (CCJ), and Kannur (CNN) arriving at Terminal 1 or Terminal 2",
+        "BMTC Vayu Vajra AC Volvo / Electric low-floor buses: KIA-4 (HAL / Indiranagar), KIA-6 (Whitefield / KR Puram), KIA-8 (Silk Board / Electronic City), KIA-9 (Majestic / KSR Railway Station)"
+      ],
+      "nearest_metro_or_transit": "BMTC Vayu Vajra Airport Bus Bays (outside T1 Arrival Curb & T2 Ground Transport Plaza) with low-floor kneeling ramps for luggage.",
+      "step_by_step_guidance": [
+        "Follow overhead 'BMTC Bus / Vayu Vajra (വായു വജ്ര)' signs from T1 or T2 Arrivals using the wide terminal ramps/lifts—no stairs needed.",
+        "Check the illuminated bay signboard carefully before boarding:",
+        "• KIA-4 -> Hebbal, Mekhri Circle, MG Road / Halasuru, Indiranagar (100 ft Road / CMH), HAL.",
+        "• KIA-6 -> Hebbal, KR Puram, Marathahalli, Whitefield.",
+        "• KIA-8 -> Hebbal, Tin Factory, Marathahalli, Central Silk Board, Electronic City.",
+        "• KIA-9 -> Hebbal, Mekhri Circle, Kempegowda Bus Station (Majestic) & KSR Railway Station.",
+        "Wheel your trolley straight up the low-floor center door ramp and store large suitcases in the dedicated luggage rack."
+      ],
+      "malayalam_landmark_cue": "എയർപോർട്ട് അറൈവൽ ഗേറ്റിന് പുറത്തുള്ള നീല എ.സി 'വായു വജ്ര' (BMTC Vayu Vajra) ബസ് ബേകളിൽ KIA നമ്പർ നോക്കി കയറുക (ഇന്ദിരാനഗറിലേക്ക് KIA-4, മജെസ്റ്റിക്കിലേക്ക് KIA-9)."
+    }
+  },
+  "platform_direction_rules": [
+    {
+      "line": "Purple",
+      "direction_label": "Towards Whitefield (Kadugodi)",
+      "typical_platform": "Platform 1",
+      "ordered_stations_in_direction": [
+        "Challaghatta",
+        "Kengeri",
+        "Mysuru Road",
+        "Vijayanagar",
+        "KSR Bengaluru City Railway Station",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "Cubbon Park",
+        "MG Road",
+        "Trinity",
+        "Indiranagar",
+        "Baiyappanahalli",
+        "Krishnarajapura (KR Puram)",
+        "Whitefield (Kadugodi)"
+      ],
+      "rule_note": "Travelers moving EAST from KSR Bengaluru or Majestic toward MG Road, Indiranagar, Baiyappanahalli, KR Puram, or Whitefield MUST take Platform 1 (Towards Whitefield / Kadugodi)."
+    },
+    {
+      "line": "Purple",
+      "direction_label": "Towards Challaghatta",
+      "typical_platform": "Platform 2",
+      "ordered_stations_in_direction": [
+        "Whitefield (Kadugodi)",
+        "Krishnarajapura (KR Puram)",
+        "Baiyappanahalli",
+        "Indiranagar",
+        "Trinity",
+        "MG Road",
+        "Cubbon Park",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "KSR Bengaluru City Railway Station",
+        "Vijayanagar",
+        "Mysuru Road",
+        "Kengeri",
+        "Challaghatta"
+      ],
+      "rule_note": "Travelers moving WEST from Whitefield or KR Puram toward Indiranagar, MG Road, Majestic, KSR Railway Station, or Kengeri MUST take Platform 2 (Towards Challaghatta). Standing at Majestic Platform 2 when trying to reach Indiranagar is WRONG_DIRECTION!"
+    },
+    {
+      "line": "Green",
+      "direction_label": "Towards Madavara",
+      "typical_platform": "Platform 1 (Platform 3 at Majestic)",
+      "ordered_stations_in_direction": [
+        "Silk Institute",
+        "Yelachenahalli",
+        "Banashankari",
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Jayanagar",
+        "Lalbagh",
+        "National College",
+        "KR Market",
+        "Chickpete",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "Mantri Square Sampige Road",
+        "Yeshwanthpur",
+        "Peenya Industry",
+        "Nagasandra",
+        "Madavara"
+      ],
+      "rule_note": "Northbound Green Line toward Majestic (from South Bengaluru), Yeshwanthpur, Peenya, and Madavara."
+    },
+    {
+      "line": "Green",
+      "direction_label": "Towards Silk Institute",
+      "typical_platform": "Platform 2 (Platform 4 at Majestic)",
+      "ordered_stations_in_direction": [
+        "Madavara",
+        "Nagasandra",
+        "Peenya Industry",
+        "Yeshwanthpur",
+        "Mantri Square Sampige Road",
+        "Nadaprabhu Kempegowda Station (Majestic)",
+        "Chickpete",
+        "KR Market",
+        "National College",
+        "Lalbagh",
+        "Jayanagar",
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Banashankari",
+        "Yelachenahalli",
+        "Silk Institute"
+      ],
+      "rule_note": "Southbound Green Line from Yeshwanthpur or Majestic toward Jayanagar, RV Road (for Yellow Line transfer), Banashankari, and Silk Institute."
+    },
+    {
+      "line": "Yellow",
+      "direction_label": "Towards Delta Electronics Bommasandra",
+      "typical_platform": "Platform 3 at RV Road (Platform 1 at intermediate stations)",
+      "ordered_stations_in_direction": [
+        "Rashtreeya Vidyalaya Road (RV Road)",
+        "Jayadeva Hospital",
+        "BTM Layout",
+        "Central Silk Board",
+        "HSR Layout",
+        "Electronic City",
+        "Konappana Agrahara",
+        "Delta Electronics Bommasandra"
+      ],
+      "rule_note": "East/Southeast IT corridor trains from RV Road toward Jayadeva Hospital, BTM Layout, Central Silk Board, HSR Layout, Electronic City, and Bommasandra."
+    },
+    {
+      "line": "Yellow",
+      "direction_label": "Towards Rashtreeya Vidyalaya Road (RV Road)",
+      "typical_platform": "Platform 2",
+      "ordered_stations_in_direction": [
+        "Delta Electronics Bommasandra",
+        "Konappana Agrahara",
+        "Electronic City",
+        "HSR Layout",
+        "Central Silk Board",
+        "BTM Layout",
+        "Jayadeva Hospital",
+        "Rashtreeya Vidyalaya Road (RV Road)"
+      ],
+      "rule_note": "Westbound Yellow Line trains returning from Electronic City / Silk Board toward Jayadeva Hospital (Pink Line) and RV Road (Green Line)."
+    },
+    {
+      "line": "Pink",
+      "direction_label": "Towards Suddagunte Palya (SG Palya)",
+      "typical_platform": "Platform 1",
+      "ordered_stations_in_direction": [
+        "Kalena Agrahara",
+        "Hulimavu",
+        "IIM Bangalore",
+        "JP Nagar 4th Phase",
+        "Jayadeva Hospital",
+        "Suddagunte Palya (SG Palya)"
+      ],
+      "rule_note": "Northbound Phase 1 Pink Line from Bannerghatta Road (Kalena Agrahara / IIMB) through Jayadeva Hospital to Suddagunte Palya (SG Palya)."
+    },
+    {
+      "line": "Pink",
+      "direction_label": "Towards Kalena Agrahara",
+      "typical_platform": "Platform 2",
+      "ordered_stations_in_direction": [
+        "Suddagunte Palya (SG Palya)",
+        "Jayadeva Hospital",
+        "JP Nagar 4th Phase",
+        "IIM Bangalore",
+        "Hulimavu",
+        "Kalena Agrahara"
+      ],
+      "rule_note": "Southbound Phase 1 Pink Line from SG Palya and Jayadeva Hospital toward JP Nagar 4th Phase, IIM Bangalore, and Kalena Agrahara."
+    }
+  ]
+}
